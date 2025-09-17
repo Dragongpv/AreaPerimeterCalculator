@@ -18,12 +18,20 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+    //square
     EditText et_j_length;
     EditText et_j_width;
     ConstraintLayout cl_j_squareRectangleView;
     Spinner sp_j_shapes;
     TextView tv_j_areaPerimeter;
     ArrayAdapter<String> spinnerAdapter;
+
+
+    //circle
+    EditText et_j_radius;
+    TextView tv_j_computedAreaPerimeterCircle;
+    ConstraintLayout cl_j_circleView;
 
 
     @Override
@@ -37,11 +45,18 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        //square
         et_j_length = findViewById(R.id.et_v_length);
         et_j_width = findViewById(R.id.et_v_width);
         cl_j_squareRectangleView = findViewById(R.id.cl_v_squareRectangle);
         sp_j_shapes = findViewById(R.id.sp_v_shapes);
         tv_j_areaPerimeter = findViewById(R.id.tv_v_computedValues);
+
+        //cirlce
+        et_j_radius = findViewById(R.id.et_v_radius);
+        tv_j_computedAreaPerimeterCircle = findViewById(R.id.tv_v_computedAreaPerimeterCircle);
+        cl_j_circleView = findViewById(R.id.cl_v_circle);
+
 
         //because we are making a simple drop down menu (spinner) that will only contain
         //strings as options. we can use a string array with the built-in array adapter
@@ -58,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
 
         setupSpinnerChangeListener();
         textChangeListenerSquareRect();
+        textChangeListenerRadius();
 
     }
 
@@ -72,17 +88,18 @@ public class MainActivity extends AppCompatActivity {
                 {
                     //square
                     cl_j_squareRectangleView.setVisibility(View.VISIBLE);
-
+                    hideConstraintView(cl_j_circleView);
                 }
                 else if(position == 1)
                 {
                     //rectangle
                     cl_j_squareRectangleView.setVisibility(View.VISIBLE);
-
+                    hideConstraintView(cl_j_circleView);
                 }
                 else if(position == 2)
                 {
                     //circle
+                    cl_j_circleView.setVisibility(View.VISIBLE);
                     hideConstraintView(cl_j_squareRectangleView);
 
                 }
@@ -90,7 +107,8 @@ public class MainActivity extends AppCompatActivity {
                 {
                     //triangle
 
-
+                    hideConstraintView(cl_j_circleView);
+                    hideConstraintView(cl_j_squareRectangleView);
                 }
             }
 
@@ -147,14 +165,33 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    public void textChangeListenerRadius()
+    {
+        et_j_radius.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            setAreaPerimeterCircle(et_j_radius.getText().toString());
+            }
+        });
+    }
     public void setAreaAndPerimeterSquareRect(String lengthS, String widthS)
     {
         if(lengthS.isEmpty() || widthS.isEmpty())
         {
             return;
         }
-        double length = Integer.parseInt(lengthS);
-        double width = Integer.parseInt(widthS);
+        double length = Double.parseDouble(lengthS);
+        double width = Double.parseDouble(widthS);
 
         double area = length*width;
         double perimeter = length + length + width + width;
@@ -162,6 +199,23 @@ public class MainActivity extends AppCompatActivity {
         tv_j_areaPerimeter.setText("Area = " + area + "\nPerimeter = " + perimeter);
 
     }
+
+    public void setAreaPerimeterCircle(String radiusS)
+    {
+        if(radiusS.isEmpty())
+        {
+            return;
+        }
+        double radius = Double.parseDouble(radiusS);
+        double pi = Math.PI;
+
+        double area = pi * Math.pow(radius, 2);
+
+        double perimeter = 2 * pi * radius;
+
+        tv_j_computedAreaPerimeterCircle.setText("Area = " + area + "\nPerimeter = " + perimeter);
+    }
+
 
 
 }
